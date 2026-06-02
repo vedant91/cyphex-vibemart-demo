@@ -15,9 +15,9 @@ const db = require('../db');
 router.post('/create', (req, res) => {
   const { user_id, product_id, quantity } = req.body;
   
-  const sql = `INSERT INTO orders (user_id, product_id, quantity) VALUES (${user_id}, ${product_id}, ${quantity})`;
+const sql = 'INSERT INTO orders (user_id, product_id, quantity) VALUES (?, ?, ?)';
   try {
-    db.query(sql);
+    db.query(sql, [user_id, product_id, quantity]);
     res.json({ message: 'Order placed successfully', order: { user_id, product_id, quantity } });
   } catch(e) {
     res.status(500).json({ error: e.message, sql: sql }); // VULN: leaks SQL query in error
