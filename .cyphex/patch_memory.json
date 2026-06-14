@@ -1,0 +1,10 @@
+{
+  "CWE-78:692bc11b2cc8343e": {
+    "patch": "        // Validate format to prevent command injection\n    const allowed_format = ['json', 'csv', 'xml', 'text', 'pdf'];\n    if (!allowed_format.includes(format)) {\n      return res.status(400).json({ error: 'Invalid value for format' });\n    }\n    const output = `Operation completed for ${format}`;\n    res.json({ result: output });",
+    "strategy": "template",
+    "cwe": "CWE-78",
+    "stored_at": "2026-06-14T06:11:06.426071+00:00",
+    "reuse_count": 0,
+    "function_hash": "692bc11b2cc8343e"
+  }
+}

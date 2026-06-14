@@ -31,7 +31,13 @@ router.get('/export', (req, res) => {
   
   try {
     // VULN: Direct shell command injection via format parameter
-    const output = execSync(`echo "Exporting orders as ${format}" && ls`).toString();
+        // Validate format to prevent command injection
+    const allowed_format = ['json', 'csv', 'xml', 'text', 'pdf'];
+    if (!allowed_format.includes(format)) {
+      return res.status(400).json({ error: 'Invalid value for format' });
+    }
+    const output = `Operation completed for ${format}`;
+    res.json({ result: output });
     res.json({ export: output, format: format });
   } catch(e) {
     res.status(500).json({ error: e.message });

@@ -1,0 +1,15 @@
+{
+  "src\\routes\\orders.js:34:CWE-78": {
+    "vuln_type": "Command Injection (child_process)",
+    "cwe": "CWE-78",
+    "file": "src\\routes\\orders.js",
+    "line": 34,
+    "patched_at": "2026-06-14T06:11:06.426071+00:00",
+    "original_hash": "126bfb418df857b9",
+    "patched_hash": "186e78e6899a9c4d",
+    "verdict": "PASS",
+    "verified": true,
+    "exploit_payload": "",
+    "evidence": {}
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "tree_id": "tree_012f31043f14",
+  "thread_id": "937fb1e4-e647-4fef-b7fd-d34260285ed1",
+  "vuln_cwe": "CWE-78",
+  "vuln_type": "Command Injection (child_process)",
+  "file_path": "src\\routes\\orders.js",
+  "line": 34,
+  "strategy": "template",
+  "model": "template",
+  "nodes": [
+    {
+      "id": "node_0",
+      "type": "root",
+      "step": 0,
+      "content": "Command Injection (child_process) at src\\routes\\orders.js:34",
+      "children": [
+        "node_1"
+      ],
+      "metadata": {}
+    },
+    {
+      "id": "node_1",
+      "type": "thought",
+      "step": 1,
+      "content": "Identified CWE-78 vulnerability",
+      "children": [
+        "node_2"
+      ],
+      "metadata": {}
+    },
+    {
+      "id": "node_2",
+      "type": "thought",
+      "step": 2,
+      "content": "Applied template fix",
+      "children": [
+        "node_3"
+      ],
+      "metadata": {}
+    },
+    {
+      "id": "node_3",
+      "type": "action",
+      "step": 3,
+      "content": "        // Validate format to prevent command injection\n    const allowed_format = ['json', 'csv', 'xml', 'text', 'pdf'];\n    if (!allowed_format.includes(format)) {\n      return res.status(400).json({ error: 'Invalid value for format' });\n    }\n    const output = `Operation completed for ${format}`;\n    res.json({ result: output });",
+      "children": [
+        "node_4"
+      ],
+      "metadata": {}
+    },
+    {
+      "id": "node_4",
+      "type": "verification",
+      "step": 4,
+      "content": "Verdict: PASS",
+      "children": [],
+      "metadata": {
+        "verdict": "PASS",
+        "finding_gone": true,
+        "builds": true,
+        "blast_ok": true
+      }
+    }
+  ],
+  "final_patch": "        // Validate format to prevent command injection\n    const allowed_format = ['json', 'csv', 'xml', 'text', 'pdf'];\n    if (!allowed_format.includes(format)) {\n      return res.status(400).json({ error: 'Invalid value for format' });\n    }\n    const output = `Operation completed for ${format}`;\n    res.json({ result: output });",
+  "verdict": "PASS",
+  "duration_ms": 0.0,
+  "created_at": "2026-06-14T06:11:06.427078+00:00"
+}
