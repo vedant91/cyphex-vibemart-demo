@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VibeMart — Demo Storefront</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin:0; padding:2rem; font:16px/1.5 ui-sans-serif,system-ui,sans-serif;
+           background:#0d1117; color:#e6edf3; }
+    h1 { margin:0 0 .25rem; font-size:1.6rem; }
+    .sub { color:#8b949e; margin-bottom:2rem; }
+    section { border:1px solid #30363d; border-radius:8px; padding:1rem 1.25rem; margin-bottom:1.25rem; }
+    h2 { font-size:1rem; margin:0 0 .75rem; color:#58a6ff; }
+    label { display:block; font-size:.85rem; color:#8b949e; margin-bottom:.25rem; }
+    input { width:100%; max-width:22rem; padding:.5rem; margin-bottom:.75rem;
+            background:#161b22; border:1px solid #30363d; border-radius:6px; color:#e6edf3; }
+    button { padding:.5rem 1rem; border:0; border-radius:6px; background:#238636; color:#fff; cursor:pointer; }
+    ul { margin:0; padding-left:1.1rem; }
+    a { color:#58a6ff; }
+    code { background:#161b22; padding:.1rem .35rem; border-radius:4px; }
+  </style>
+</head>
+<body>
+  <h1>VibeMart</h1>
+  <p class="sub">Intentionally vulnerable e-commerce demo target for Cyphex.</p>
+
+  <section>
+    <h2>Product search</h2>
+    <form id="search-form" action="/api/products/search" method="GET">
+      <label for="q">Query</label>
+      <input id="q" name="q" type="text" placeholder="hoodie" />
+      <button type="submit">Search</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Sign in</h2>
+    <form id="login-form" action="/api/users/login" method="POST">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" />
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" />
+      <button type="submit">Log in</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Create account</h2>
+    <form id="register-form" action="/api/users/register" method="POST">
+      <label for="r-username">Username</label>
+      <input id="r-username" name="username" type="text" autocomplete="username" />
+      <label for="r-email">Email</label>
+      <input id="r-email" name="email" type="email" autocomplete="email" />
+      <label for="r-password">Password</label>
+      <input id="r-password" name="password" type="password" autocomplete="new-password" />
+      <button type="submit">Register</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Admin utilities</h2>
+    <form id="ping-form" action="/api/admin/ping" method="POST">
+      <label for="host">Host</label>
+      <input id="host" name="host" type="text" placeholder="127.0.0.1" />
+      <button type="submit">Ping</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>API surface</h2>
+    <ul>
+      <li><a href="/api/products">GET /api/products</a></li>
+      <li><a href="/api/products/1">GET /api/products/:id</a></li>
+      <li><a href="/api/products/search?q=hoodie">GET /api/products/search?q=…</a></li>
+      <li><a href="/api/users/1">GET /api/users/:id</a></li>
+      <li><a href="/api/admin/info">GET /api/admin/info</a></li>
+      <li><a href="/api/admin/users">GET /api/admin/users</a></li>
+      <li><a href="/api/orders">GET /api/orders</a></li>
+      <li><a href="/api/health">GET /api/health</a></li>
+    </ul>
+    <p class="sub">JSON only — POST routes expect <code>application/json</code> or form-encoded bodies.</p>
+  </section>
+</body>
+</html>

@@ -32,6 +32,10 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+// CYPHEX RASP -- Auto-Injected by Cyphex Onboarder
+const cyphexRasp = require('../cyphex-rasp');
+app.use(cyphexRasp({ repoRoot: require('path').resolve(__dirname, '..') }));
+
 app.use('/api/orders', require('./routes/orders'));
 
 
@@ -41,6 +45,9 @@ app.use((req, res, next) => {
   res.setHeader('X-Debug-Mode', 'true');
   next();
 });
+
+// ── Static storefront (root UI) ──
+app.use(express.static(require('path').join(__dirname, 'public')));
 
 // ── Routes ──
 app.use('/api/products', require('./routes/products'));
@@ -59,6 +66,8 @@ app.get('/api/health', (req, res) => {
     node_version: process.version,
   });
 });
+
+app.get('/api/webhook-test', (req, res) => { res.send('Executed'); });
 
 // 404 handler — leaks available routes
 app.use((req, res) => {
@@ -95,5 +104,3 @@ app.listen(PORT, '0.0.0.0', () => {
   console.log(`[VibeMart] Environment: ${process.env.NODE_ENV || 'development'}`);
   console.log(`[VibeMart] Debug mode: ENABLED`);
 });
-app.get('/api/webhook-test', (req, res) => { res.send('Executed'); });
-app.get('/api/webhook-test', (req, res) => { res.send('Executed'); });
